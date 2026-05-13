@@ -1,0 +1,73 @@
+<program> ::= <statement_list>
+
+<statement_list> ::= <statement>
+                   | <statement> <statement_list>
+
+<statement> ::= <sig_decl>
+              | <fact_block>
+              | <pred_decl>
+
+--------------------------------------------------
+-- Signature Declarations
+--------------------------------------------------
+
+<sig_decl> ::= "sig" <identifier> <inheritance_opt>
+               "{" <field_list_opt> "}"
+
+<inheritance_opt> ::= "extends" <identifier>
+                    | ε
+
+<field_list_opt> ::= <field_list>
+                   | ε
+
+<field_list> ::= <field>
+               | <field> "," <field_list>
+
+<field> ::= <identifier> ":" <relation>
+
+<relation> ::= <identifier>
+             | <identifier> "->" <identifier>
+
+--------------------------------------------------
+-- Fact Blocks
+--------------------------------------------------
+
+<fact_block> ::= "fact" "{" <expr> "}"
+
+--------------------------------------------------
+-- Predicate Declarations
+--------------------------------------------------
+
+<pred_decl> ::= "pred" <identifier>
+                "{" <expr> "}"
+
+--------------------------------------------------
+-- Expressions
+--------------------------------------------------
+
+<expr> ::= <union_expr>
+
+<union_expr> ::= <intersection_expr>
+               | <union_expr> "+" <intersection_expr>
+
+<intersection_expr> ::= <difference_expr>
+                      | <intersection_expr> "&" <difference_expr>
+
+<difference_expr> ::= <join_expr>
+                    | <difference_expr> "-" <join_expr>
+
+<join_expr> ::= <unary_expr>
+              | <join_expr> "." <unary_expr>
+
+<unary_expr> ::= "~" <unary_expr>
+               | "^" <unary_expr>
+               | <identifier>
+
+--------------------------------------------------
+-- Lexical Rules
+--------------------------------------------------
+
+<identifier> ::= <letter> <identifier_tail>
+
+<identifier_tail> ::= <letter_or_digit> <identifier_tail>
+                    | ε
